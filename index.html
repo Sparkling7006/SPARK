@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澄Spark ✦ OC Showcase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <span class="nav-logo">澄<span class="spark">Spark</span></span>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#gallery">画廊</a></li>
+                <li><a href="#music">音乐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">澄<span class="spark">Spark</span></h1>
+            <p class="hero-sub">✦ Original Character · Digital Art · Music ✦</p>
+            <div class="hero-tags">
+                <span class="tag">#OC</span>
+                <span class="tag">#数字艺术</span>
+                <span class="tag">#音乐创作</span>
+            </div>
+        </div>
+        <div class="scroll-hint">&#8595;</div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-header">
+            <h2>✦ 画廊 Gallery ✦</h2>
+            <p>角色设定图与作品展示</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox('images/1773922591794.png')">
+                <img src="images/1773922591794.png" alt="水下 · 水母" loading="lazy">
+                <div class="gallery-overlay"><span>水下 · 水母</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('images/1775216082080.jpg')">
+                <img src="images/1775216082080.jpg" alt="立绘全身" loading="lazy">
+                <div class="gallery-overlay"><span>立绘全身</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('images/1776937708855+.png')">
+                <img src="images/1776937708855+.png" alt="学士服 Ver." loading="lazy">
+                <div class="gallery-overlay"><span>学士服 Ver.</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('images/1776937708855.png')">
+                <img src="images/1776937708855.png" alt="学士服" loading="lazy">
+                <div class="gallery-overlay"><span>学士服</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('images/IMG_20260313_123055.png')">
+                <img src="images/IMG_20260313_123055.png" alt="日常" loading="lazy">
+                <div class="gallery-overlay"><span>日常</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('images/Temp_1732175994065.jpg')">
+                <img src="images/Temp_1732175994065.jpg" alt="素材" loading="lazy">
+                <div class="gallery-overlay"><span>素材</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('images/image.jpg')">
+                <img src="images/image.jpg" alt="其他作品" loading="lazy">
+                <div class="gallery-overlay"><span>其他作品</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('images/立绘.png')">
+                <img src="images/立绘.png" alt="立绘设定" loading="lazy">
+                <div class="gallery-overlay"><span>立绘设定</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="music">
+        <div class="section-header">
+            <h2>✦ 音乐 Music ✦</h2>
+            <p>FL Studio 原创编曲 · 点击播放</p>
+        </div>
+
+        <!-- ★ masterpiece 精选区 -->
+        <div class="masterpiece-section">
+            <div class="section-header sub">
+                <h3>★ masterpiece</h3>
+            </div>
+            <div class="masterpiece-list" id="masterpieceList"></div>
+        </div>
+
+        <div class="music-player">
+            <div class="now-playing">
+                <div class="np-cover" id="npCover">&#9835;</div>
+                <div class="np-info">
+                    <div class="np-title" id="npTitle">选择一首音乐开始</div>
+                    <div class="np-status" id="npStatus">—</div>
+                </div>
+                <div class="np-controls">
+                    <button id="prevBtn" onclick="prevTrack()">&#9198;</button>
+                    <button id="playBtn" onclick="togglePlay()">&#9654;</button>
+                    <button id="nextBtn" onclick="nextTrack()">&#9197;</button>
+                </div>
+                <div class="np-progress-wrap">
+                    <span id="curTime">0:00</span>
+                    <input type="range" id="seekSlider" value="0" min="0" max="100" oninput="seek()">
+                    <span id="durTime">0:00</span>
+                </div>
+                <div class="vol-row">
+                    <span class="vol-icon" onclick="toggleMute()">&#128266;</span>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="80" oninput="setVolume()">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with &#10084; by <span>澄Spark</span> · All Rights Reserved</p>
+    </footer>
+
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lbImg" src="" alt="">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
